@@ -1700,6 +1700,17 @@ def main():
     out.write_text(html)
     print(f"Dashboard generated: {out} (Day {day_num})")
 
+    # Auto-push to GitHub for Vercel deployment
+    try:
+        import subprocess
+        dashboard_dir = str(DASHBOARD)
+        subprocess.run(["git", "-C", dashboard_dir, "add", "sprint-dashboard.html"], check=True)
+        subprocess.run(["git", "-C", dashboard_dir, "commit", "-m", f"Dashboard update: Day {day_num}"], check=True)
+        subprocess.run(["git", "-C", dashboard_dir, "push"], check=True)
+        print(f"Dashboard pushed to GitHub (Vercel will auto-deploy)")
+    except subprocess.CalledProcessError as e:
+        print(f"Warning: Failed to push to GitHub: {e}")
+
 
 if __name__ == "__main__":
     main()
